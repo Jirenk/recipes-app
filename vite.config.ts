@@ -10,6 +10,7 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false,
       manifest: {
         name: '私房菜谱',
         short_name: '菜谱',
@@ -32,7 +33,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,json,md}'],
+        // 只预缓存应用壳和索引，避免一次下载全部封面导致手机迟迟用不了新版本
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,webmanifest}'],
+        cleanupOutdatedCaches: true,
+        clientsClaim: true,
+        skipWaiting: true,
         runtimeCaching: [
           {
             urlPattern: /\/recipes\/.*\.mp4$/,
@@ -44,8 +49,8 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/recipes\//,
-            handler: 'CacheFirst',
+            urlPattern: /\/recipes\/.*\.(?:md|jpg|jpeg|webp|png)$/,
+            handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'recipes-cache',
               expiration: { maxEntries: 200 },
