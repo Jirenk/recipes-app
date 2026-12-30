@@ -1,5 +1,6 @@
 ---
 title: 盐焗老蛏
+category: 海鲜
 tags: [海鲜, 焗, 海盐]
 time: 25
 difficulty: 简单

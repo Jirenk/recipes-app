@@ -1,10 +1,12 @@
 ---
 title: 豆酱焗鲳鱼
+category: 海鲜
 tags: [海鲜, 鲳鱼, 普宁豆酱]
 time: 35
 difficulty: 中等
 servings: 2
 cover: cover.jpg
+video: https://www.bilibili.com/video/BV1sE411Z7P8/
 ---
 
 ## 食材

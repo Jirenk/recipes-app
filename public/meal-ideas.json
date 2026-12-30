@@ -1,0 +1,60 @@
+{
+  "seasonal": [
+    {
+      "month": 6,
+      "label": "6 月中旬到 7 月上旬",
+      "items": ["杨梅"],
+      "keywords": []
+    },
+    {
+      "month": 7,
+      "label": "7 月中旬到 8 月下旬",
+      "items": ["芒果"],
+      "keywords": []
+    },
+    {
+      "month": 8,
+      "label": "7 月中旬到 8 月下旬",
+      "items": ["芒果"],
+      "keywords": []
+    },
+    {
+      "month": 9,
+      "label": "9 月",
+      "items": ["无花果", "蛏子", "梭子蟹"],
+      "keywords": ["蛏子", "梭子蟹"]
+    },
+    {
+      "month": 10,
+      "label": "10 月",
+      "items": ["罗氏虾"],
+      "keywords": ["罗氏虾"]
+    },
+    {
+      "month": 11,
+      "label": "11 月",
+      "items": ["公蟹"],
+      "keywords": ["大闸蟹", "梭子蟹"]
+    },
+    {
+      "month": 12,
+      "label": "12 月",
+      "items": ["母蟹"],
+      "keywords": ["大闸蟹", "梭子蟹"]
+    }
+  ],
+  "ideas": [
+    { "title": "丝瓜炒鸡蛋", "recipeId": "丝瓜番茄炒蛋" },
+    { "title": "泡椒凤爪", "recipeId": "泡椒凤爪" },
+    { "title": "肉片丝瓜汤", "recipeId": "广式肉片丝瓜汤" },
+    { "title": "干炒蘑菇" },
+    { "title": "虾米炒冬瓜" },
+    { "title": "红烧鸡爪" },
+    { "title": "红烧排骨" },
+    { "title": "干煸虾子" },
+    { "title": "青椒土豆丝" },
+    { "title": "蒜末西兰花" },
+    { "title": "冬瓜虾米汤" },
+    { "title": "紫菜蛋花汤" }
+  ]
+}

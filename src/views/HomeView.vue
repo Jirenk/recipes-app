@@ -1,14 +1,26 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import RecipeCard from '../components/RecipeCard.vue'
 import type { RecipeMeta } from '../utils/recipes'
-import { fetchIndex } from '../utils/recipes'
+import { fetchIndex, fetchPending, RECIPE_CATEGORIES } from '../utils/recipes'
+import { useFavorites } from '../composables/useFavorites'
+import { useRecent } from '../composables/useRecent'
 
+const router = useRouter()
+const { favoriteIds, isFavorite } = useFavorites()
+const { recentIds } = useRecent()
 const recipes = ref<RecipeMeta[]>([])
+const pendingCount = ref(0)
 const loading = ref(true)
 const error = ref('')
 const searchQuery = ref('')
+const activeCategory = ref('')
 const activeTag = ref('')
+const showFavoritesOnly = ref(false)
+const showRecentOnly = ref(false)
+
+const CATEGORY_TAGS = new Set<string>(RECIPE_CATEGORIES)
 
 onMounted(async () => {
   try {
@@ -18,32 +30,97 @@ onMounted(async () => {
   } finally {
     loading.value = false
   }
+
+  try {
+    pendingCount.value = (await fetchPending()).length
+  } catch {
+    pendingCount.value = 0
+  }
+})
+
+const categoryFiltered = computed(() => {
+  let list = recipes.value
+  if (showRecentOnly.value) {
+    const recipeMap = new Map(recipes.value.map(recipe => [recipe.id, recipe]))
+    list = recentIds.value
+      .map(id => recipeMap.get(id))
+      .filter((recipe): recipe is RecipeMeta => !!recipe)
+  } else if (showFavoritesOnly.value) {
+    list = list.filter(r => isFavorite(r.id))
+  }
+  if (!activeCategory.value) return list
+  return list.filter(r => r.category === activeCategory.value)
 })
 
 const allTags = computed(() => {
   const set = new Set<string>()
-  recipes.value.forEach(r => r.tags.forEach(t => set.add(t)))
+  categoryFiltered.value.forEach(r => {
+    r.tags.forEach(tag => {
+      if (!CATEGORY_TAGS.has(tag)) set.add(tag)
+    })
+  })
   return Array.from(set)
 })
 
+watch(activeCategory, () => {
+  activeTag.value = ''
+})
+
 const filtered = computed(() => {
-  let list = recipes.value
+  let list = categoryFiltered.value
   if (activeTag.value) {
     list = list.filter(r => r.tags.includes(activeTag.value))
   }
   if (searchQuery.value.trim()) {
     const q = searchQuery.value.trim().toLowerCase()
-    list = list.filter(
-      r =>
+    list = list.filter(r => {
+      const ingredients = r.ingredients ?? []
+      return (
         r.title.toLowerCase().includes(q) ||
-        r.tags.some(t => t.toLowerCase().includes(q))
-    )
+        r.category.toLowerCase().includes(q) ||
+        r.tags.some(t => t.toLowerCase().includes(q)) ||
+        ingredients.some(item => item.toLowerCase().includes(q))
+      )
+    })
   }
   return list
 })
 
+const countLabel = computed(() => {
+  if (filtered.value.length === recipes.value.length) {
+    return `${recipes.value.length} 道菜`
+  }
+  return `${filtered.value.length} / ${recipes.value.length} 道菜`
+})
+
+const emptyLabel = computed(() => {
+  if (showRecentOnly.value && !recentIds.value.length) {
+    return '还没有做过的菜，打开菜谱并进入做菜模式后会出现在这里'
+  }
+  if (showFavoritesOnly.value) {
+    return '还没有收藏的菜谱，点卡片上的心形即可收藏'
+  }
+  return '没有找到匹配的菜谱'
+})
+
+function toggleCategory(category: string) {
+  activeCategory.value = activeCategory.value === category ? '' : category
+}
+
 function toggleTag(tag: string) {
   activeTag.value = activeTag.value === tag ? '' : tag
+}
+
+function toggleFavoritesOnly() {
+  showFavoritesOnly.value = !showFavoritesOnly.value
+  showRecentOnly.value = false
+  activeTag.value = ''
+}
+
+function toggleRecentOnly() {
+  showRecentOnly.value = !showRecentOnly.value
+  showFavoritesOnly.value = false
+  activeTag.value = ''
 }
 </script>
 
@@ -53,7 +130,14 @@ function toggleTag(tag: string) {
     <header class="home-header">
       <div class="home-header__inner">
         <h1 class="home-header__title">🍳 私房菜谱</h1>
-        <span class="home-header__count">{{ recipes.length }} 道菜</span>
+        <div class="home-header__meta">
+          <button
+            v-if="pendingCount"
+            class="home-header__pending"
+            @click="router.push('/pending')"
+          >待补全 {{ pendingCount }}</button>
+          <span class="home-header__count">{{ countLabel }}</span>
+        </div>
       </div>
 
       <!-- 搜索框 -->
@@ -63,18 +147,48 @@ function toggleTag(tag: string) {
           v-model="searchQuery"
           class="search-bar__input"
           type="search"
-          placeholder="搜索菜名或标签…"
+          placeholder="搜索菜名、标签或食材…"
         />
         <button v-if="searchQuery" class="search-bar__clear" @click="searchQuery = ''">✕</button>
       </div>
 
-      <!-- 标签过滤 -->
-      <div v-if="allTags.length" class="tag-filter">
+      <div class="home-actions">
+        <button class="home-actions__today" @click="router.push('/today')">今天吃什么</button>
+        <button
+          class="home-actions__fav"
+          :class="{ active: showFavoritesOnly }"
+          @click="toggleFavoritesOnly"
+        >收藏{{ favoriteIds.length ? ` ${favoriteIds.length}` : '' }}</button>
+        <button
+          class="home-actions__fav"
+          :class="{ active: showRecentOnly }"
+          @click="toggleRecentOnly"
+        >最近{{ recentIds.length ? ` ${recentIds.length}` : '' }}</button>
+      </div>
+
+      <!-- 分类过滤 -->
+      <div class="tag-filter">
+        <button
+          class="tag-filter__item"
+          :class="{ active: !activeCategory }"
+          @click="activeCategory = ''; activeTag = ''"
+        >全部</button>
+        <button
+          v-for="category in RECIPE_CATEGORIES"
+          :key="category"
+          class="tag-filter__item"
+          :class="{ active: activeCategory === category }"
+          @click="toggleCategory(category)"
+        >{{ category }}</button>
+      </div>
+
+      <!-- 标签过滤：选中分类后再显示，避免首页标签过多 -->
+      <div v-if="activeCategory && allTags.length" class="tag-filter tag-filter--secondary">
         <button
           class="tag-filter__item"
           :class="{ active: !activeTag }"
           @click="activeTag = ''"
-        >全部</button>
+        >全部标签</button>
         <button
           v-for="tag in allTags"
           :key="tag"
@@ -97,7 +211,7 @@ function toggleTag(tag: string) {
       </div>
 
       <div v-else-if="filtered.length === 0" class="error-state">
-        <p>没有找到匹配的菜谱</p>
+        <p>{{ emptyLabel }}</p>
       </div>
 
       <!-- 菜谱卡片网格 -->
@@ -132,6 +246,21 @@ function toggleTag(tag: string) {
   font-size: 22px;
   font-weight: 800;
   color: var(--text);
+}
+
+.home-header__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-header__pending {
+  font-size: 12px;
+  color: var(--primary);
+  background: rgba(232, 99, 75, 0.1);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-weight: 600;
 }
 
 .home-header__count {
@@ -181,6 +310,38 @@ function toggleTag(tag: string) {
   padding: 4px;
 }
 
+.home-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+
+.home-actions__today,
+.home-actions__fav {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-actions__today {
+  background: var(--primary);
+  color: #fff;
+}
+
+.home-actions__fav {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.home-actions__fav.active {
+  background: rgba(232, 99, 75, 0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 /* ── 标签筛选 ── */
 .tag-filter {
   display: flex;
@@ -189,6 +350,10 @@ function toggleTag(tag: string) {
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.tag-filter--secondary {
+  padding-top: 0;
 }
 
 .tag-filter::-webkit-scrollbar {

@@ -3,13 +3,21 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import type { RecipeMeta } from '../utils/recipes'
 import { coverUrl, generateGradient, formatTime } from '../utils/recipes'
+import { useFavorites } from '../composables/useFavorites'
 
 const props = defineProps<{ recipe: RecipeMeta }>()
 const router = useRouter()
+const { isFavorite, toggleFavorite } = useFavorites()
 
 const imgUrl = computed(() => coverUrl(props.recipe))
 const gradient = computed(() => generateGradient(props.recipe.title))
 const imgError = ref(false)
+const favorited = computed(() => isFavorite(props.recipe.id))
+
+function onToggleFavorite(event: Event) {
+  event.stopPropagation()
+  toggleFavorite(props.recipe.id)
+}
 </script>
 
 <template>
@@ -26,6 +34,12 @@ const imgError = ref(false)
       <div v-else class="recipe-card__placeholder" :style="{ background: gradient }">
         <span class="recipe-card__placeholder-text">{{ recipe.title }}</span>
       </div>
+      <button
+        class="recipe-card__fav"
+        :class="{ active: favorited }"
+        :aria-label="favorited ? '取消收藏' : '收藏'"
+        @click="onToggleFavorite"
+      >{{ favorited ? '♥' : '♡' }}</button>
     </div>
 
     <!-- 信息 -->
@@ -34,6 +48,7 @@ const imgError = ref(false)
       <div class="recipe-card__meta">
         <span v-if="recipe.time" class="recipe-card__time">⏱ {{ formatTime(recipe.time) }}</span>
         <span v-if="recipe.difficulty" class="recipe-card__diff">{{ recipe.difficulty }}</span>
+        <span v-if="recipe.video" class="recipe-card__video">有视频</span>
       </div>
       <div v-if="recipe.tags.length" class="recipe-card__tags">
         <span v-for="tag in recipe.tags.slice(0, 3)" :key="tag" class="tag">{{ tag }}</span>
@@ -55,9 +70,28 @@ const imgError = ref(false)
 }
 
 .recipe-card__cover {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+}
+
+.recipe-card__fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #c9c2bb;
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.recipe-card__fav.active {
+  color: var(--primary);
 }
 
 .recipe-card__cover img {
@@ -107,9 +141,15 @@ const imgError = ref(false)
 }
 
 .recipe-card__time,
-.recipe-card__diff {
+.recipe-card__diff,
+.recipe-card__video {
   font-size: 12px;
   color: var(--text-secondary);
+}
+
+.recipe-card__video {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .recipe-card__tags {

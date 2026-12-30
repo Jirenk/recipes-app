@@ -1,9 +1,11 @@
 ---
 title: 普宁豆酱蒸小杂鱼（小黄鱼、鲳鱼、沙尖）
+category: 海鲜
 tags: [海鲜, 小杂鱼, 普宁豆酱]
 time: 25
 difficulty: 简单
 servings: 2
+cover: cover.jpg
 ---
 
 ## 食材

@@ -1,9 +1,11 @@
 ---
 title: 蒜蓉蒸虾
+category: 海鲜
 tags: [海鲜, 虾, 蒜蓉]
 time: 20
 difficulty: 简单
 servings: 2
+cover: cover.jpg
 ---
 
 ## 食材

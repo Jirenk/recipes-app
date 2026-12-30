@@ -1,9 +1,11 @@
 ---
 title: 无水焗海鲜
+category: 海鲜
 tags: [海鲜, 焗 ,梭子蟹 ,虾姑 ,小青龙 ,波龙]
 time: 25
 difficulty: 简单
 servings: 2
+cover: cover.jpg
 ---
 
 ## 食材

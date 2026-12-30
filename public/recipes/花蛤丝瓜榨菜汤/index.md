@@ -1,9 +1,11 @@
 ---
 title: 花蛤丝瓜榨菜汤
+category: 汤
 tags: [汤, 花甲, 榨菜]
 time: 20
 difficulty: 简单
 servings: 2
+cover: cover.jpg
 ---
 
 ## 食材

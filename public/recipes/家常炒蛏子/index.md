@@ -1,10 +1,12 @@
 ---
 title: 家常炒蛏子
+category: 海鲜
 tags: [海鲜, 家常, 蛏子]
 time: 45
 difficulty: 中等
 servings: 2
 cover: cover.jpg
+video: https://www.bilibili.com/video/BV14S4y1m71w/
 ---
 
 ## 食材

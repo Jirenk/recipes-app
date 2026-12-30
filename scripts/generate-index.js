@@ -13,6 +13,8 @@ const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const recipesDir = join(__dirname, '../public/recipes')
 const outputFile = join(__dirname, '../public/recipes-index.json')
 
+const CATEGORY_ORDER = ['海鲜', '家常', '汤', '冷菜', '酱料']
+
 function parseFrontMatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
   if (!match) return {}
@@ -42,6 +44,52 @@ function parseFrontMatter(raw) {
   return meta
 }
 
+function inferCategory(meta) {
+  if (typeof meta.category === 'string' && meta.category.trim()) {
+    return meta.category.trim()
+  }
+  const tags = Array.isArray(meta.tags) ? meta.tags : []
+  for (const category of CATEGORY_ORDER) {
+    if (tags.includes(category)) return category
+  }
+  return '家常'
+}
+
+function extractIngredients(raw) {
+  const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+  const ingredients = []
+  const seen = new Set()
+  let inIngredients = false
+  let inPrep = false
+
+  for (const line of body.split(/\r?\n/)) {
+    if (/^##\s+/.test(line)) {
+      inIngredients = /^##\s+食材\s*$/.test(line)
+      inPrep = false
+      continue
+    }
+    if (!inIngredients) continue
+    if (/^###\s+/.test(line)) {
+      inPrep = /^###\s+预处理\s*$/.test(line)
+      continue
+    }
+    if (inPrep) continue
+
+    const match = line.match(/^\s*[-*]\s+(.+)/)
+    if (!match) continue
+    const text = match[1]
+      .replace(/\*\*/g, '')
+      .replace(/（[^）]*）/g, '')
+      .replace(/\([^)]*\)/g, '')
+      .trim()
+    if (!text || seen.has(text)) continue
+    seen.add(text)
+    ingredients.push(text)
+  }
+
+  return ingredients
+}
+
 async function generateIndex() {
   let entries
   try {
@@ -61,22 +109,26 @@ async function generateIndex() {
       const raw = await readFile(mdPath, 'utf-8')
       const meta = parseFrontMatter(raw)
 
-      // 扫描目录下的 .mp4 视频文件
-      const dirFiles = await readdir(join(recipesDir, entry.name))
-      const mp4Files = dirFiles.filter(f => f.toLowerCase().endsWith('.mp4'))
-      let video = null
-      if (mp4Files.length === 1) {
-        video = mp4Files[0]
-      } else if (mp4Files.length > 1) {
-        mp4Files.sort()
-        video = mp4Files[0]
-        console.warn(`⚠️ ${entry.name} 下有多个 mp4，取第一个：${video}`)
+      // 优先使用 front matter 里的外链；没有外链时再扫描目录下的 mp4
+      let video = typeof meta.video === 'string' && meta.video.trim() ? meta.video.trim() : null
+      if (!video) {
+        const dirFiles = await readdir(join(recipesDir, entry.name))
+        const mp4Files = dirFiles.filter(f => f.toLowerCase().endsWith('.mp4'))
+        if (mp4Files.length === 1) {
+          video = mp4Files[0]
+        } else if (mp4Files.length > 1) {
+          mp4Files.sort()
+          video = mp4Files[0]
+          console.warn(`⚠️ ${entry.name} 下有多个 mp4，取第一个：${video}`)
+        }
       }
 
       recipes.push({
         id: entry.name,
         title: meta.title || entry.name,
+        category: inferCategory(meta),
         tags: Array.isArray(meta.tags) ? meta.tags : [],
+        ingredients: extractIngredients(raw),
         time: meta.time || null,
         difficulty: meta.difficulty || null,
         servings: meta.servings || null,

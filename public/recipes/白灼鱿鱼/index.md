@@ -1,10 +1,12 @@
 ---
 title: 白灼鱿鱼
+category: 海鲜
 tags: [家常, 鱿鱼]
 time: 25
 difficulty: 简单
 servings: 2
 cover: cover.jpg
+video: https://www.bilibili.com/video/BV1nf421e7AC/
 ---
 
 ## 食材

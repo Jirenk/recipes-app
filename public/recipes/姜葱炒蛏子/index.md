@@ -1,10 +1,12 @@
 ---
 title: 姜葱炒蛏子
+category: 海鲜
 tags: [蛏子, 家常]
 time: 30
 difficulty: 简单
 servings: 3
 cover: cover.jpg
+video: https://www.bilibili.com/video/BV1hf4y1j7fJ/
 ---
 
 ## 食材

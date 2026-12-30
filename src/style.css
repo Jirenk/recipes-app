@@ -187,6 +187,11 @@ button {
   margin: 12px 0;
 }
 
+.md-content a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .md-content hr {
   border: none;
   border-top: 1px solid var(--border);

@@ -1,12 +1,33 @@
 export interface RecipeMeta {
   id: string
   title: string
+  category: string
   tags: string[]
+  ingredients: string[]
   time: number | null
   difficulty: string | null
   servings: number | null
   cover: string | null
   video: string | null
+}
+
+export const RECIPE_CATEGORIES = ['海鲜', '家常', '汤', '冷菜', '酱料'] as const
+
+export type PendingStatus = 'empty' | 'stub' | 'incomplete'
+
+export interface PendingRecipe {
+  id: string
+  title: string
+  status: PendingStatus
+  source: string
+  reason: string
+  recipeId?: string
+}
+
+export const PENDING_STATUS_LABEL: Record<PendingStatus, string> = {
+  empty: '空页',
+  stub: '内容不足',
+  incomplete: '步骤待补',
 }
 
 export interface RecipeStep {
@@ -22,6 +43,35 @@ export async function fetchIndex(): Promise<RecipeMeta[]> {
   return res.json()
 }
 
+export async function fetchPending(): Promise<PendingRecipe[]> {
+  const res = await fetch(`${BASE}pending-recipes.json`)
+  if (!res.ok) throw new Error('无法加载待补清单')
+  return res.json()
+}
+
+export interface SeasonalNote {
+  month: number
+  label: string
+  items: string[]
+  keywords: string[]
+}
+
+export interface MealIdea {
+  title: string
+  recipeId?: string
+}
+
+export interface MealIdeasData {
+  seasonal: SeasonalNote[]
+  ideas: MealIdea[]
+}
+
+export async function fetchMealIdeas(): Promise<MealIdeasData> {
+  const res = await fetch(`${BASE}meal-ideas.json`)
+  if (!res.ok) throw new Error('无法加载菜单灵感')
+  return res.json()
+}
+
 export async function fetchRecipeMarkdown(id: string): Promise<string> {
   const res = await fetch(`${BASE}recipes/${id}/index.md`)
   if (!res.ok) throw new Error(`无法加载菜谱：${id}`)
@@ -33,8 +83,20 @@ export function coverUrl(recipe: RecipeMeta): string | null {
   return `${BASE}recipes/${recipe.id}/${recipe.cover}`
 }
 
+export function isExternalVideo(video: string | null): boolean {
+  return !!video && /^https?:\/\//i.test(video)
+}
+
+export function bilibiliEmbedUrl(video: string | null): string | null {
+  if (!video) return null
+  const match = video.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/i)
+  if (!match) return null
+  return `https://player.bilibili.com/player.html?bvid=${match[1]}&page=1&high_quality=1&danmaku=0`
+}
+
 export function videoUrl(recipe: RecipeMeta): string | null {
   if (!recipe.video) return null
+  if (isExternalVideo(recipe.video)) return recipe.video
   return `${BASE}recipes/${recipe.id}/${recipe.video}`
 }
 
@@ -53,7 +115,9 @@ export function extractSteps(markdown: string): RecipeStep[] {
   for (const part of parts) {
     const m = part.match(/^### (.+)\r?\n([\s\S]*)$/)
     if (m) {
-      steps.push({ title: m[1].trim(), body: m[2].trim() })
+      // 步骤正文截到下一个 ## 章节，避免把「## 步骤」带进做菜模式
+      const body = m[2].replace(/\n## [\s\S]*$/, '').trim()
+      steps.push({ title: m[1].trim(), body })
     }
   }
 

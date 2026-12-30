@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import MarkdownIt from 'markdown-it'
 import { fetchRecipeMarkdown, extractSteps } from '../utils/recipes'
+import { useRecent } from '../composables/useRecent'
+
+const md = new MarkdownIt({ html: false, linkify: true, breaks: true })
 
 const route = useRoute()
 const router = useRouter()
-const id = route.params.id as string
+const { markCooked } = useRecent()
+const id = computed(() => route.params.id as string)
 
 const steps = ref<{ title: string; body: string }[]>([])
 const currentIdx = ref(0)
@@ -14,15 +19,27 @@ const error = ref('')
 
 let wakeLock: WakeLockSentinel | null = null
 
-onMounted(async () => {
+async function loadSteps(recipeId: string) {
+  loading.value = true
+  error.value = ''
+  currentIdx.value = 0
   try {
-    const raw = await fetchRecipeMarkdown(id)
+    const raw = await fetchRecipeMarkdown(recipeId)
     steps.value = extractSteps(raw)
+    markCooked(recipeId)
   } catch {
     error.value = '加载失败'
+    steps.value = []
   } finally {
     loading.value = false
   }
+}
+
+watch(id, recipeId => {
+  if (recipeId) loadSteps(recipeId)
+}, { immediate: true })
+
+onMounted(async () => {
 
   // 申请屏幕常亮
   try {
@@ -39,6 +56,7 @@ onUnmounted(() => {
 })
 
 const current = computed(() => steps.value[currentIdx.value])
+const currentHtml = computed(() => current.value ? md.render(current.value.body) : '')
 const total = computed(() => steps.value.length)
 const progress = computed(() => total.value ? ((currentIdx.value + 1) / total.value) * 100 : 0)
 
@@ -96,7 +114,7 @@ function onTouchEnd(e: TouchEvent) {
       <!-- 步骤内容 -->
       <div class="cooking-content">
         <h2 class="cooking-step-title">{{ current.title }}</h2>
-        <p class="cooking-step-body" v-html="current.body.replace(/\n/g, '<br>')"></p>
+        <div class="cooking-step-body" v-html="currentHtml"></div>
       </div>
 
       <!-- 底部导航 -->
@@ -215,7 +233,48 @@ function onTouchEnd(e: TouchEvent) {
   font-size: 19px;
   line-height: 1.9;
   color: #E8E8E0;
-  white-space: pre-wrap;
+}
+
+.cooking-step-body :deep(p) {
+  margin: 0 0 12px;
+}
+
+.cooking-step-body :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
+.cooking-step-body :deep(strong) {
+  color: #fff;
+  font-weight: 700;
+}
+
+.cooking-step-body :deep(ul),
+.cooking-step-body :deep(ol) {
+  padding-left: 1.2em;
+  margin: 0 0 12px;
+}
+
+.cooking-step-body :deep(li) {
+  margin: 6px 0;
+}
+
+.cooking-step-body :deep(blockquote) {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0 8px 8px 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+}
+
+.cooking-step-body :deep(blockquote p) {
+  margin: 0;
+}
+
+.cooking-step-body :deep(a) {
+  color: #ffb4a6;
+  font-weight: 600;
 }
 
 /* ── 底部导航 ── */

@@ -1,153 +1,787 @@
 [
   {
+    "id": "丝瓜番茄炒蛋",
+    "title": "丝瓜番茄炒蛋",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "丝瓜",
+      "鸡蛋"
+    ],
+    "ingredients": [
+      "丝瓜 1 个",
+      "番茄 1 个",
+      "鸡蛋 2 个",
+      "蒜末 少许",
+      "盐 适量",
+      "生抽 少许",
+      "香油 少许",
+      "糖 少许"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "土豆炖牛腩",
+    "title": "土豆炖牛腩",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "牛腩",
+      "炖"
+    ],
+    "ingredients": [
+      "牛腩 2 斤",
+      "西红柿 1 个",
+      "土豆 2 个",
+      "姜 1 块",
+      "大葱 1 根",
+      "洋葱 1 个",
+      "香叶 几片",
+      "八角 5 个",
+      "桂皮 2 段",
+      "干辣椒 4 根",
+      "料酒、生抽、老抽",
+      "豆瓣酱、冰糖",
+      "白胡椒粉",
+      "番茄酱"
+    ],
+    "time": 90,
+    "difficulty": "中等",
+    "servings": 4,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
     "id": "姜葱炒蛏子",
     "title": "姜葱炒蛏子",
+    "category": "海鲜",
     "tags": [
       "蛏子",
       "家常"
+    ],
+    "ingredients": [
+      "蛏子 2 斤",
+      "小葱 30 克",
+      "姜 一小块",
+      "蒜 1 瓣",
+      "黄酒 5 克",
+      "盐 2 克",
+      "糖 2 克",
+      "胡椒粉 约 1 克",
+      "水淀粉 约 6 克",
+      "明油 3 克",
+      "清水、香油、盐、料酒适量"
     ],
     "time": 30,
     "difficulty": "简单",
     "servings": 3,
     "cover": "cover.jpg",
-    "video": "84-家常海鲜【姜葱炒蛏子】简单又美味-480P 标清-AVC.mp4"
+    "video": "https://www.bilibili.com/video/BV1hf4y1j7fJ/"
   },
   {
     "id": "家常炒蛏子",
     "title": "家常炒蛏子",
+    "category": "海鲜",
     "tags": [
       "海鲜",
       "家常",
       "蛏子"
     ],
+    "ingredients": [
+      "蛏子 500 克",
+      "生姜 1 小块",
+      "小葱 3–4 根",
+      "干辣椒 2 个",
+      "盐 2 克",
+      "白糖 4 克",
+      "白胡椒粉 2 克",
+      "海鲜酱油 10 克",
+      "蒸鱼豉油 5 克",
+      "蚝油 5 克",
+      "干淀粉 2 克",
+      "芝麻香油 5 克",
+      "料酒或黄酒 少许",
+      "料油或葱油 少许",
+      "冷水、盐、香油适量"
+    ],
     "time": 45,
     "difficulty": "中等",
     "servings": 2,
     "cover": "cover.jpg",
-    "video": "1-大厨教你做葱姜炒蛏子，炒出来一点沙没有，鲜香味美，比饭店还好吃-480P 标清-AVC.mp4"
+    "video": "https://www.bilibili.com/video/BV14S4y1m71w/"
+  },
+  {
+    "id": "广式肉片丝瓜汤",
+    "title": "广式肉片丝瓜汤",
+    "category": "汤",
+    "tags": [
+      "汤",
+      "丝瓜",
+      "肉片"
+    ],
+    "ingredients": [
+      "瘦肉 500 克",
+      "丝瓜 适量",
+      "葱姜水 少许",
+      "盐、白胡椒粉 少许",
+      "蛋清 1 个",
+      "淀粉 适量",
+      "蒜片、姜片 适量",
+      "虾皮或海米 适量",
+      "料酒 适量",
+      "葱花、香油 少许",
+      "鸡粉 可选"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
   },
   {
     "id": "无水焗海鲜",
-    "title": "无水焗海鲜（梭子蟹/虾姑）",
+    "title": "无水焗海鲜",
+    "category": "海鲜",
     "tags": [
       "海鲜",
-      "焗"
+      "焗",
+      "梭子蟹",
+      "虾姑",
+      "小青龙",
+      "波龙"
+    ],
+    "ingredients": [
+      "鲜活梭子蟹 2–3 只 或 鲜活虾姑500 克 或小青龙4只",
+      "姜 数片",
+      "香葱 几根",
+      "少量油",
+      "普宁豆酱 或 姜米醋"
     ],
     "time": 25,
     "difficulty": "简单",
     "servings": 2,
-    "cover": null,
+    "cover": "cover.jpg",
     "video": null
   },
   {
     "id": "普宁豆酱蒸小杂鱼",
     "title": "普宁豆酱蒸小杂鱼（小黄鱼、鲳鱼、沙尖）",
+    "category": "海鲜",
     "tags": [
       "海鲜",
       "小杂鱼",
       "普宁豆酱"
     ],
+    "ingredients": [
+      "小杂鱼约 500 克",
+      "普宁豆酱 约 25 克",
+      "姜 适量",
+      "葱白、葱花、蒜末 适量",
+      "清水 约 5 毫升",
+      "食用油 适量"
+    ],
     "time": 25,
     "difficulty": "简单",
     "servings": 2,
-    "cover": null,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "水煮肉片",
+    "title": "水煮肉片",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "猪肉",
+      "川菜"
+    ],
+    "ingredients": [
+      "里脊肉 适量",
+      "生抽、料酒、淀粉、盐 适量",
+      "花椒粒、干辣椒 适量",
+      "郫县豆瓣酱 适量",
+      "火锅底料 一小块",
+      "配菜 适量",
+      "辣椒面、蒜末、葱末 适量",
+      "热油 适量"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "泡椒凤爪",
+    "title": "泡椒凤爪",
+    "category": "冷菜",
+    "tags": [
+      "冷菜",
+      "凤爪",
+      "泡椒"
+    ],
+    "ingredients": [
+      "大鸡爪 10 个",
+      "生姜、葱白、花椒、料酒 适量",
+      "泡椒水、白醋 适量",
+      "小红椒、糖、柠檬片、盐 适量",
+      "米醋 3 勺、生抽 3 勺、泰式辣酱 2 勺",
+      "蚝油 半勺、白胡椒粉 半勺、糖 1 勺、盐 半勺",
+      "水 250 ml、香油 2 勺、辣椒面 1 勺",
+      "去籽柠檬 1 个、小米辣 2 勺、蒜末 2 勺、葱段 2 勺"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "servings": 3,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "清蒸大闸蟹",
+    "title": "清蒸大闸蟹",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "大闸蟹",
+      "清蒸"
+    ],
+    "ingredients": [
+      "鲜活大闸蟹 4 只",
+      "姜 1 块",
+      "葱 2 根",
+      "料酒 1 勺",
+      "香醋 适量",
+      "糖 少许"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "清蒸梭子蟹",
+    "title": "清蒸梭子蟹",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "梭子蟹",
+      "清蒸"
+    ],
+    "ingredients": [
+      "鲜活梭子蟹 2–3 只",
+      "姜 1 块",
+      "葱 2 根",
+      "料酒 1 勺",
+      "香醋 适量",
+      "生抽 少许",
+      "糖 少许"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "清蒸鲈鱼",
+    "title": "清蒸鲈鱼",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "鲈鱼",
+      "清蒸"
+    ],
+    "ingredients": [
+      "鲈鱼 1 条",
+      "盐、料酒 适量",
+      "葱、姜 适量",
+      "葱丝、姜丝、椒丝 适量",
+      "热油 适量",
+      "豆豉汁 适量",
+      "清水 少许"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "湖南小炒肉",
+    "title": "湖南小炒肉",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "猪肉",
+      "辣椒"
+    ],
+    "ingredients": [
+      "螺丝椒 适量",
+      "猪腿肉 适量",
+      "豆豉 适量",
+      "葱、姜、蒜 适量",
+      "料酒、生抽、老抽 适量",
+      "白胡椒粉、盐、白糖 适量"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "番茄玉米鸡胸肉",
+    "title": "番茄玉米鸡胸肉",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "鸡胸肉",
+      "番茄"
+    ],
+    "ingredients": [
+      "鸡胸肉 1 块",
+      "番茄 1 个",
+      "玉米粒 适量",
+      "黑胡椒、淀粉 适量",
+      "蒜末、葱花 适量",
+      "白酒或料酒、生抽 适量",
+      "糖、盐 适量"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "白灼大虾",
+    "title": "白灼大虾",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "虾",
+      "白灼"
+    ],
+    "ingredients": [
+      "活虾 适量",
+      "小葱、姜 适量",
+      "酱油、醋 适量",
+      "料酒、盐 适量"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "白灼罗氏虾",
+    "title": "白灼罗氏虾",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "罗氏虾",
+      "白灼"
+    ],
+    "ingredients": [
+      "活罗氏虾 适量",
+      "小葱、姜 适量",
+      "料酒、盐 适量",
+      "酱油、醋 适量"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
     "video": null
   },
   {
     "id": "白灼鱿鱼",
     "title": "白灼鱿鱼",
+    "category": "海鲜",
     "tags": [
       "家常",
       "鱿鱼"
+    ],
+    "ingredients": [
+      "鱿鱼 2–3 条",
+      "葱 2–3 根",
+      "姜 1 小块",
+      "黄酒 2 汤匙",
+      "盐 1 小勺",
+      "花生油适量",
+      "生抽2–3 汤匙"
     ],
     "time": 25,
     "difficulty": "简单",
     "servings": 2,
     "cover": "cover.jpg",
-    "video": "1-白灼鱿鱼   只要会煮开水就会做这道菜！-480P 标清-AVC.mp4"
+    "video": "https://www.bilibili.com/video/BV1nf421e7AC/"
   },
   {
     "id": "盐焗老蛏",
     "title": "盐焗老蛏",
+    "category": "海鲜",
     "tags": [
       "海鲜",
       "焗",
       "海盐"
     ],
+    "ingredients": [
+      "福建宁德大黄蛏 适量",
+      "高度白酒 少许",
+      "芝麻香油 少许",
+      "盐 足量",
+      "香叶、花椒、八角 多量",
+      "葱白 适量",
+      "姜 切丝",
+      "米酒 1 圈"
+    ],
     "time": 25,
     "difficulty": "简单",
     "servings": 2,
     "cover": "cover.jpg",
-    "video": "1-福建特色盐焗老蛏，原汁原味，超级鲜香-480P 标清-AVC.mp4"
+    "video": null
   },
   {
     "id": "花蛤丝瓜榨菜汤",
     "title": "花蛤丝瓜榨菜汤",
+    "category": "汤",
     "tags": [
       "汤",
       "花甲",
       "榨菜"
     ],
+    "ingredients": [
+      "花蛤 300 克",
+      "丝瓜 1 根",
+      "榨菜丝 1 小包",
+      "鸡蛋 1 个",
+      "姜丝 适量",
+      "葱花 少许"
+    ],
     "time": 20,
     "difficulty": "简单",
     "servings": 2,
-    "cover": null,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "葱油",
+    "title": "葱油",
+    "category": "酱料",
+    "tags": [
+      "酱料",
+      "葱油",
+      "海鲜"
+    ],
+    "ingredients": [
+      "小葱 80 克",
+      "生姜 20 克",
+      "食用油 150 克",
+      "盐 少许"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "servings": 1,
+    "cover": "cover.jpg",
     "video": null
   },
   {
     "id": "葱油蛏子",
     "title": "葱油蛏子",
+    "category": "海鲜",
     "tags": [
       "家常",
       "蛏子",
       "夏季"
     ],
+    "ingredients": [
+      "蛏子 5 斤",
+      "小葱 适量",
+      "生姜 适量",
+      "料酒 适量",
+      "生抽 适量",
+      "食用油 适量",
+      "盐 适量",
+      "味极鲜、白糖 适量",
+      "葱油 适量"
+    ],
     "time": 40,
     "difficulty": "简单",
     "servings": 5,
     "cover": "cover.jpg",
-    "video": "1-过于简单‼️葱油蛏子只要吃过一次就爱上-480P 标清-AVC.mp4"
+    "video": "https://www.bilibili.com/video/BV1mMhmz3Eh9/"
+  },
+  {
+    "id": "葱油鱿鱼",
+    "title": "葱油鱿鱼",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "鱿鱼",
+      "葱油"
+    ],
+    "ingredients": [
+      "鱿鱼 2–3 条",
+      "葱油 2–3 勺",
+      "葱 2 根",
+      "姜 1 小块",
+      "料酒 1 勺",
+      "盐 少许",
+      "生抽 2 勺",
+      "食用油 适量"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "蒜泥娃娃菜粉丝",
+    "title": "蒜泥娃娃菜粉丝",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "娃娃菜",
+      "蒜蓉"
+    ],
+    "ingredients": [
+      "娃娃菜 适量",
+      "粉丝 适量",
+      "蒜蓉酱 适量",
+      "盐 少许",
+      "小葱 适量",
+      "热油 适量",
+      "蒸鱼豉油 适量"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "蒜蓉小龙虾",
+    "title": "蒜蓉小龙虾",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "小龙虾",
+      "蒜蓉"
+    ],
+    "ingredients": [
+      "小龙虾 适量",
+      "姜丝 适量",
+      "蒜蓉酱 适量",
+      "啤酒 1 瓶",
+      "食用油 适量",
+      "盐或其他调味 适量"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
   },
   {
     "id": "蒜蓉烤生蚝",
     "title": "蒜蓉烤生蚝",
+    "category": "海鲜",
     "tags": [
       "海鲜",
       "蒜蓉",
       "生蚝"
     ],
+    "ingredients": [
+      "大而饱满的生蚝 适量",
+      "蒜蓉酱 5 大勺",
+      "生抽 1 勺",
+      "蚝油 1 勺"
+    ],
     "time": 50,
     "difficulty": "中等",
     "servings": 2,
     "cover": "cover.jpg",
-    "video": "70-一个视频教你学会烧烤摊的《蒜蓉酱》到底为什么那么香！-480P 标清-AVC.mp4"
+    "video": "https://www.bilibili.com/video/BV1g14y1d7ut/"
   },
   {
     "id": "蒜蓉蒸虾",
     "title": "蒜蓉蒸虾",
+    "category": "海鲜",
     "tags": [
       "海鲜",
       "虾",
       "蒜蓉"
     ],
+    "ingredients": [
+      "鲜虾 300 克",
+      "蒜头 1 整头",
+      "葱花 适量",
+      "生抽 1 勺",
+      "蚝油 半勺",
+      "白糖 半勺",
+      "食用油 少许"
+    ],
     "time": 20,
     "difficulty": "简单",
     "servings": 2,
-    "cover": null,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "蒜蓉酱",
+    "title": "蒜蓉酱",
+    "category": "酱料",
+    "tags": [
+      "酱料",
+      "蒜蓉",
+      "海鲜"
+    ],
+    "ingredients": [
+      "大蒜 300 克",
+      "金蒜用油 100 克",
+      "银蒜用油 200 克",
+      "小葱 10 克、生姜 10 克",
+      "朝天椒 1–2 个",
+      "盐 4 克、糖 8 克",
+      "胡椒粉 适量"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "servings": 1,
+    "cover": "cover.jpg",
     "video": null
   },
   {
     "id": "豆酱焗鲳鱼",
     "title": "豆酱焗鲳鱼",
+    "category": "海鲜",
     "tags": [
       "海鲜",
       "鲳鱼",
       "普宁豆酱"
     ],
+    "ingredients": [
+      "鲳鱼 约 1 斤",
+      "普宁豆酱 1 勺",
+      "姜 1 块",
+      "蒜头 1 把",
+      "芹菜 1 条",
+      "蒸鱼豉油 1 勺",
+      "生粉 半勺",
+      "食用油 适量"
+    ],
     "time": 35,
     "difficulty": "中等",
     "servings": 2,
     "cover": "cover.jpg",
-    "video": "1-豆酱焗鲳鱼，不煎不炸，不加一滴水，酱香浓郁肉嫩滑-480P 标清-AVC.mp4"
+    "video": "https://www.bilibili.com/video/BV1sE411Z7P8/"
+  },
+  {
+    "id": "酱闷黄鱼",
+    "title": "酱闷黄鱼",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "黄鱼",
+      "家常"
+    ],
+    "ingredients": [
+      "黄鱼 1 条",
+      "葱、姜、花椒粒 适量",
+      "盐、料酒 适量",
+      "黄豆酱 1 勺",
+      "米醋或香醋 1 勺",
+      "生抽 1 勺",
+      "老抽 少许",
+      "白胡椒粉 少许",
+      "蚝油 半勺",
+      "啤酒或清水 半瓶",
+      "香油、葱花 少许"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "青岛辣炒花蛤",
+    "title": "青岛辣炒花蛤",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "花蛤",
+      "辣炒"
+    ],
+    "ingredients": [
+      "花蛤 适量",
+      "香菜梗 适量",
+      "干辣椒 适量",
+      "葱、姜、蒜 适量",
+      "生抽 2 勺",
+      "糖 少许",
+      "香油 适量"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "鲁菜油闷大虾",
+    "title": "鲁菜油闷大虾",
+    "category": "海鲜",
+    "tags": [
+      "海鲜",
+      "虾",
+      "鲁菜"
+    ],
+    "ingredients": [
+      "大虾 适量",
+      "姜丝、葱丝 适量",
+      "料酒、白醋 适量",
+      "盐、糖 适量",
+      "清水 适量",
+      "香油 少许"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "servings": 2,
+    "cover": "cover.jpg",
+    "video": null
+  },
+  {
+    "id": "黄焖鸡",
+    "title": "黄焖鸡",
+    "category": "家常",
+    "tags": [
+      "家常",
+      "鸡肉",
+      "焖"
+    ],
+    "ingredients": [
+      "鸡腿肉 适量",
+      "青椒、土豆 适量",
+      "香菇 适量",
+      "大蒜、姜片、葱段 适量",
+      "干辣椒 适量",
+      "冰糖 适量",
+      "海鲜酱或甜面酱、生抽、蚝油、黄豆酱、料酒 适量",
+      "盐 少许"
+    ],
+    "time": 50,
+    "difficulty": "中等",
+    "servings": 3,
+    "cover": "cover.jpg",
+    "video": null
   }
 ]

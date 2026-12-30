@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MarkdownIt from 'markdown-it'
 import type { RecipeMeta } from '../utils/recipes'
-import { fetchIndex, fetchRecipeMarkdown, stripFrontMatter, coverUrl, videoUrl, generateGradient, formatTime } from '../utils/recipes'
+import { fetchIndex, fetchRecipeMarkdown, stripFrontMatter, coverUrl, videoUrl, bilibiliEmbedUrl, generateGradient, formatTime } from '../utils/recipes'
+import { useFavorites } from '../composables/useFavorites'
 
 const route = useRoute()
 const router = useRouter()
-const id = route.params.id as string
+const { isFavorite, toggleFavorite } = useFavorites()
+const id = computed(() => route.params.id as string)
 
 const meta = ref<RecipeMeta | null>(null)
 const htmlContent = ref('')
@@ -15,15 +17,24 @@ const loading = ref(true)
 const error = ref('')
 
 const BASE = import.meta.env.BASE_URL
+const imgError = ref(false)
 
-onMounted(async () => {
+async function loadRecipe(recipeId: string) {
+  loading.value = true
+  error.value = ''
+  meta.value = null
+  htmlContent.value = ''
+  imgError.value = false
+
   try {
-    const [index, raw] = await Promise.all([fetchIndex(), fetchRecipeMarkdown(id)])
+    const [index, raw] = await Promise.all([fetchIndex(), fetchRecipeMarkdown(recipeId)])
 
-    meta.value = index.find(r => r.id === id) ?? {
-      id,
-      title: id,
+    meta.value = index.find(r => r.id === recipeId) ?? {
+      id: recipeId,
+      title: recipeId,
+      category: '家常',
       tags: [],
+      ingredients: [],
       time: null,
       difficulty: null,
       servings: null,
@@ -45,23 +56,43 @@ onMounted(async () => {
       const srcIdx = token.attrIndex('src')
       const src: string = token.attrs[srcIdx][1]
       if (!src.startsWith('http') && !src.startsWith('/') && !src.startsWith('data:')) {
-        token.attrs[srcIdx][1] = `${BASE}recipes/${id}/${src}`
+        token.attrs[srcIdx][1] = `${BASE}recipes/${recipeId}/${src}`
       }
       return defaultImgRender(tokens, idx, options, env, self)
     }
 
-    htmlContent.value = md.render(stripFrontMatter(raw))
+    htmlContent.value = md.render(linkRecipeTitles(stripFrontMatter(raw), index, recipeId))
   } catch (e) {
     error.value = '加载失败，请返回重试'
   } finally {
     loading.value = false
   }
-})
+}
+
+watch(id, recipeId => {
+  if (recipeId) loadRecipe(recipeId)
+}, { immediate: true })
 
 const imgUrl = computed(() => meta.value ? coverUrl(meta.value) : null)
 const vidUrl = computed(() => meta.value ? videoUrl(meta.value) : null)
+const embedUrl = computed(() => meta.value ? bilibiliEmbedUrl(meta.value.video) : null)
 const gradient = computed(() => meta.value ? generateGradient(meta.value.title) : '')
-const imgError = ref(false)
+const favorited = computed(() => meta.value ? isFavorite(meta.value.id) : false)
+
+function linkRecipeTitles(markdown: string, recipes: RecipeMeta[], currentId: string) {
+  const others = recipes
+    .filter(recipe => recipe.id !== currentId)
+    .sort((a, b) => b.title.length - a.title.length)
+
+  let result = markdown
+  for (const recipe of others) {
+    const quoted = `「${recipe.title}」`
+    if (!result.includes(quoted)) continue
+    const href = `#/recipe/${encodeURIComponent(recipe.id)}`
+    result = result.split(quoted).join(`[${quoted}](${href})`)
+  }
+  return result
+}
 </script>
 
 <template>
@@ -71,6 +102,13 @@ const imgError = ref(false)
       <div class="top-bar-inner">
         <button class="back-btn" @click="router.back()">←</button>
         <span class="top-bar-title">{{ meta?.title ?? '菜谱' }}</span>
+        <button
+          v-if="meta"
+          class="recipe-fav-btn"
+          :class="{ active: favorited }"
+          :aria-label="favorited ? '取消收藏' : '收藏'"
+          @click="toggleFavorite(meta.id)"
+        >{{ favorited ? '♥' : '♡' }}</button>
       </div>
     </div>
 
@@ -98,13 +136,30 @@ const imgError = ref(false)
         <!-- 做菜视频 -->
         <div v-if="vidUrl" class="recipe-video card">
           <h2 class="recipe-video__title">做菜视频</h2>
+          <iframe
+            v-if="embedUrl"
+            class="recipe-video__embed"
+            :src="embedUrl"
+            scrolling="no"
+            frameborder="0"
+            allowfullscreen
+            allow="fullscreen"
+          ></iframe>
           <video
+            v-else
             class="recipe-video__player"
             controls
             playsinline
             preload="metadata"
             :src="vidUrl"
           ></video>
+          <a
+            v-if="embedUrl"
+            class="recipe-video__link"
+            :href="vidUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >在 B 站打开</a>
         </div>
 
         <!-- 菜谱基本信息 -->
@@ -146,6 +201,20 @@ const imgError = ref(false)
 .recipe-page {
   min-height: 100vh;
   padding-bottom: calc(80px + env(safe-area-inset-bottom, 0));
+}
+
+.recipe-fav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: #c9c2bb;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.recipe-fav-btn.active {
+  color: var(--primary);
 }
 
 /* ── Hero 封面 ── */
@@ -244,10 +313,24 @@ const imgError = ref(false)
   margin-bottom: 12px;
 }
 
-.recipe-video__player {
+.recipe-video__player,
+.recipe-video__embed {
   width: 100%;
   border-radius: 10px;
   background: #000;
+}
+
+.recipe-video__embed {
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+.recipe-video__link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--primary);
+  font-weight: 600;
 }
 
 /* ── 正文卡片 ── */
